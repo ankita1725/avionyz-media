@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avionyz | Media Kit 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   AVIONYZ MEDIA KIT 2026
+   Every slide is a fixed 1920 x 1080 canvas.
+   - On screen: slides are scaled to fit the window width (see script at bottom).
+   - Print / Save as PDF: one slide per page, 1920x1080.
+   ========================================================= */
+:root{
+  --navy:#0A2649;
+  --navy-deep:#071C38;
+  --blue:#003897;
+  --ice:#F0F6FF;
+  --white:#FFFFFF;
+  --ink:#111111;
+  --line:rgba(255,255,255,.55);
+  --font:'Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1E1E1E;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+
+/* ---------- deck + slide frame ---------- */
+.deck{display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 0}
+.slide-wrap{width:calc(1920px * var(--s,1));height:calc(1080px * var(--s,1))}
+.slide{
+  position:relative;width:1920px;height:1080px;overflow:hidden;
+  transform:scale(var(--s,1));transform-origin:top left;
+  background:var(--white);
+}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tint{position:absolute;inset:0;z-index:1}
+.content{position:relative;z-index:2;height:100%}
+
+/* footer on every numbered slide */
+.footer{
+  position:absolute;left:44px;right:44px;bottom:26px;z-index:3;
+  display:flex;justify-content:space-between;font-size:20px;font-weight:500;
+}
+.footer.light{color:#fff}
+.footer.dark{color:#222}
+
+/* text logo - swap for your real SVG logo: <img src="assets/logo.svg"> */
+.logo{
+  font-family:'Josefin Sans',sans-serif;font-weight:300;
+  font-size:50px;letter-spacing:4px;color:#fff;line-height:1;
+}
+
+/* shared type */
+.h-white{color:#fff;font-weight:700;line-height:1.12}
+.h-blue{color:var(--blue);font-weight:800;line-height:1.12}
+.p{font-size:31px;line-height:1.8;font-weight:500}
+
+/* =========== 1. COVER =========== */
+.s-cover .tint{background:linear-gradient(90deg,rgba(10,38,90,.88) 0%,rgba(10,38,90,.72) 55%,rgba(10,38,90,.55) 100%)}
+.s-cover .bg{filter:saturate(.6)}
+.s-cover .logo{position:absolute;top:22px;left:24px}
+.s-cover .plane{position:absolute;z-index:2;left:410px;top:-150px;width:2000px;max-width:none;transform:scaleX(-1)}
+.s-cover .eyebrow{position:absolute;z-index:3;left:48px;top:462px;color:#E6EBF3;font-size:33px;font-weight:600}
+.s-cover h1{position:absolute;z-index:3;left:44px;top:548px;color:#fff;font-size:132px;font-weight:600;line-height:1.08}
+
+/* =========== 2. AT A GLANCE =========== */
+.s-glance .tint{background:linear-gradient(180deg,rgba(10,38,73,.92),rgba(10,38,90,.85))}
+.s-glance .content{padding:44px 62px 0}
+.s-glance h2{font-size:64px}
+.s-glance .intro{color:#fff;font-size:29px;line-height:1.65;font-weight:500;margin-top:40px;max-width:1780px}
+.s-glance .intro + .intro{margin-top:36px}
+.s-glance .lower{display:grid;grid-template-columns:1fr 1fr;margin-top:56px}
+.s-glance h3{font-size:64px}
+.checks{list-style:none;margin-top:46px;display:grid;gap:34px}
+.checks li{display:flex;align-items:center;gap:26px;color:#fff;font-size:35px;font-weight:500}
+.checks svg{width:40px;height:40px;flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-left:-60px}
+.stat{padding:0 0 44px 0}
+.stat:nth-child(odd){border-right:2px solid var(--line);padding-right:30px}
+.stat:nth-child(even){padding-left:96px}
+.stat:nth-child(-n+2){border-bottom:2px solid var(--line)}
+.stat:nth-child(n+3){padding-top:22px}
+.stat .num{color:#fff;font-size:98px;font-weight:600;line-height:1.1}
+.stat .lbl{color:#fff;font-size:35px;font-weight:500;line-height:1.3;margin-top:8px}
+.stat .partner{color:#fff;font-size:35px;font-weight:700;line-height:1.3}
+
+/* =========== 3. ECOSYSTEM =========== */
+.s-eco .head{padding:44px 58px 0}
+.s-eco h2{font-size:66px;font-weight:800;color:var(--blue)}
+.s-eco .sub{font-size:41px;font-weight:500;margin-top:14px}
+.s-eco .p{margin-top:40px;font-size:33px;line-height:1.7}
+.tiles{position:absolute;top:424px;left:4px;right:4px;height:466px;display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.tile{position:relative;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,38,73,0) 45%,rgba(10,38,73,.92) 82%,var(--navy) 100%)}
+.tile span{position:absolute;z-index:1;left:0;right:0;bottom:24px;text-align:center;color:#fff;font-size:27px;font-weight:600;line-height:1.05}
+.reach{position:absolute;left:52px;right:60px;top:898px;display:flex;align-items:center;justify-content:space-between}
+.reach .big{display:flex;align-items:center;gap:34px}
+.reach .big b{font-size:98px;font-weight:700;color:var(--blue);line-height:1}
+.reach .big span{color:var(--blue);font-size:25px;font-weight:500}
+.socials{display:flex;gap:96px;margin-right:52px}
+.socials a{display:flex;flex-direction:column;align-items:center;gap:12px;color:#222;font-size:17px;text-decoration:none}
+.socials svg{width:46px;height:46px}
+
+/* =========== 4. GLOBAL MARKETS =========== */
+.s-markets .head{padding:44px 82px 0;height:390px}
+.s-markets h2{font-size:66px}
+.s-markets .p{margin-top:32px;font-size:32px;line-height:1.75}
+.s-markets .map{position:absolute;top:390px;left:0;right:0;bottom:0;overflow:hidden}
+.s-markets .map .bg{filter:saturate(.7)}
+.s-markets .map .tint{background:rgba(8,30,90,.76)}
+.regions{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);row-gap:84px;padding:116px 0 0 262px}
+.region b{display:block;color:#fff;font-size:98px;font-weight:600;line-height:1}
+.region span{display:block;color:#fff;font-size:37px;font-weight:500;margin-top:10px}
+
+/* =========== split slides (5 & 8) =========== */
+.s-split{background:var(--navy)}
+.s-split .left{position:absolute;left:54px;top:40px;width:720px}
+.s-split h2{font-size:66px}
+.s-split .p{color:#fff;margin-top:92px;font-size:33px}
+.s-split .p + .p{margin-top:56px}
+.s-split .creative{position:absolute;right:52px;top:70px;width:936px;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+
+/* =========== 6 & 7 partner galleries =========== */
+.s-gallery{background:var(--navy)}
+.s-gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+
+/* =========== 9. CAMPAIGNS =========== */
+.s-campaigns{background:var(--ice)}
+.s-campaigns .left{position:absolute;left:58px;top:30px;width:820px}
+.s-campaigns h2{font-size:66px}
+.s-campaigns .p{font-size:33px;line-height:1.7;margin-top:26px}
+.s-campaigns .mock{position:absolute;right:120px;top:40px;width:820px}
+.cards{position:absolute;left:58px;right:62px;top:536px;height:492px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--navy);padding:34px 22px 0 26px}
+.card h3{color:#fff;font-size:37px;font-weight:600;line-height:1.7}
+.card ul{list-style:none;margin-top:16px}
+.card li{color:#fff;font-size:22px;line-height:2.5;font-weight:500;padding-left:22px;position:relative}
+.card li::before{content:"•";position:absolute;left:0;font-size:18px}
+
+/* =========== 10. CUSTOMIZED =========== */
+.s-custom .head{padding:52px 82px 0;height:510px}
+.s-custom h2{font-size:66px}
+.s-custom .sub{font-size:41px;font-weight:500;margin-top:40px}
+.s-custom .p{font-size:32px;margin-top:26px;line-height:1.75}
+.s-custom .band{position:absolute;top:510px;left:0;right:0;bottom:0}
+.s-custom .band .bg{object-position:center 40%}
+.s-custom .band .tint{background:rgba(10,38,90,.86)}
+.pillars{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,582px);padding:140px 0 0 250px}
+.pillar{position:relative;height:330px;padding-top:4px}
+.pillar + .pillar::before{content:"";position:absolute;left:-166px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.9)}
+.pillar h3{color:#fff;font-size:41px;font-weight:600}
+.pillar p{color:#fff;font-size:32px;line-height:1.35;margin-top:46px;max-width:330px;font-weight:500}
+
+/* =========== 11. BLUEPRINT =========== */
+.s-blue .head{padding:58px 52px 0;height:396px}
+.s-blue h2{font-size:66px}
+.s-blue .p{font-size:33px;margin-top:26px;line-height:1.7}
+.s-blue .band{position:absolute;top:396px;left:0;right:0;height:640px;background:var(--navy);display:grid;grid-template-columns:repeat(5,1fr);padding:124px 34px 0 52px}
+.step h3{color:#fff;font-size:41px;font-weight:600;padding-left:12px}
+.step p{color:#fff;font-size:33px;line-height:1.7;margin-top:46px;max-width:290px;font-weight:500}
+
+/* =========== 12. WHY US =========== */
+.s-why .leftpane{position:absolute;left:0;top:0;bottom:0;width:844px}
+.s-why .leftpane .tint{background:rgba(10,38,90,.86)}
+.s-why .leftpane .content{padding:264px 0 0 104px}
+.s-why h2{font-size:66px}
+.s-why .leftpane .p{color:#fff;margin-top:120px;width:540px;font-size:31px;line-height:1.75}
+.reasons{position:absolute;left:782px;top:96px;right:60px;display:grid;gap:104px}
+.reason{display:flex;gap:64px;align-items:flex-start}
+.reason .n{flex:none;width:142px;height:142px;background:var(--navy);border:6px solid #fff;outline:0;
+  color:#fff;font-size:62px;font-weight:700;display:grid;place-items:center;margin-top:0}
+.reason h3{font-size:41px;font-weight:600;color:#111;margin-top:6px}
+.reason p{font-size:24px;line-height:1.35;margin-top:16px;font-weight:500;color:#222}
+
+/* =========== 13. CONTACT =========== */
+.s-contact .tint{background:rgba(10,38,90,.88)}
+.s-contact h2{position:absolute;top:56px;left:0;right:0;text-align:center;color:#fff;font-size:100px;font-weight:700}
+.s-contact .col-l{position:absolute;left:142px;top:280px;width:760px}
+.s-contact .col-r{position:absolute;left:1134px;top:280px}
+.s-contact h3{color:#fff;font-size:47px;font-weight:600;line-height:1.15}
+.s-contact .col-l p{color:#fff;font-size:33px;line-height:1.45;margin-top:140px;font-weight:500}
+.contact-list{list-style:none;margin-top:58px;display:grid;gap:42px}
+.contact-list li{display:flex;align-items:center;gap:36px;color:#fff;font-size:33px;font-weight:500}
+.contact-list a{color:#fff;text-decoration:none}
+.contact-list .ic{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.contact-list .ic svg{width:30px;height:30px}
+.s-contact .cta{position:absolute;left:0;right:0;top:860px;text-align:center;color:#fff;font-size:100px;font-weight:700}
+
+/* =========== PRINT: one slide per page =========== */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{background:none}
+  .deck{display:block;padding:0}
+  .slide-wrap{width:1920px;height:1080px;page-break-after:always;break-after:page}
+  .slide{transform:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable inline icons -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DCE3EE"/><path d="M11.5 20.5l6 6 11-12" fill="none" stroke="#0A2649" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="35" cy="13" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 48 48"><rect x="3" y="9" width="42" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 17v14l12-7z" fill="currentColor"/></symbol>
+    <symbol id="i-in" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 21v13M14 14.5v.5M21 34V21m0 6c0-4 2.5-6 5.5-6S32 23 32 27v7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-web" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 24h38M24 5c6 6 8 12 8 19s-2 13-8 19M24 5c-6 6-8 12-8 19s2 13 8 19" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 48 48"><rect x="3" y="9" width="42" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 11l20 15 20-15" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44s14-14 14-24a14 14 0 10-28 0c0 10 14 24 14 24z" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="24" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
+  </defs>
+</svg>
+
+<main class="deck">
+
+<!-- ============ 1. COVER ============ -->
+<div class="slide-wrap"><section class="slide s-cover">
+  <img class="bg" src="assets/sky-clouds.jpg" alt="">
+  <div class="tint"></div>
+  <div class="logo" style="z-index:3">AVIONYZ</div>
+  <img class="plane" src="assets/hero-plane.png" alt="Passenger jet taking off">
+  <p class="eyebrow">Media Kit 2026</p>
+  <h1>Reach<br>the Global<br>Aviation Industry</h1>
+  <footer class="footer light"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 1</span></footer>
+</section></div>
+
+<!-- ============ 2. AT A GLANCE ============ -->
+<div class="slide-wrap"><section class="slide s-glance">
+  <img class="bg" src="assets/plane-front.jpg" alt="">
+  <div class="tint"></div>
+  <div class="content">
+    <h2 class="h-white">Avionyz At A Glance</h2>
+    <p class="intro">Avionyz is a global aviation media platform dedicated to making aviation more accessible through timely news, editorial content, industry insights, global events, and business intelligence.</p>
+    <p class="intro">Our goal is to connect the global aviation community by providing meaningful coverage that informs, engages, and highlights the people, organizations, and events shaping the future of aviation.</p>
+    <div class="lower">
+      <div>
+        <h3 class="h-white">Powering Aviation<br>Through Media</h3>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>News Coverage</li>
+          <li><svg><use href="#i-check"/></svg>Business Insights</li>
+          <li><svg><use href="#i-check"/></svg>Event Partnership</li>
+          <li><svg><use href="#i-check"/></svg>Career Guidance</li>
+        </ul>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">40+</div><div class="lbl">Countries<br>reached</div></div>
+        <div class="stat"><div class="num">2 M+</div><div class="lbl">Impression Across<br>Socials</div></div>
+        <div class="stat"><div class="partner">Global aviation conference Frankfurt 2026 official media partner</div></div>
+        <div class="stat"><div class="partner">International aviation law conference Istanbul 2026 media partner</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer light"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 2</span></footer>
+</section></div>
+
+<!-- ============ 3. ECOSYSTEM ============ -->
+<div class="slide-wrap"><section class="slide s-eco">
+  <div class="head">
+    <h2>INSIDE THE AVIATION ECOSYSTEM</h2>
+    <p class="sub">Reach People Shaping the Future of Aviation</p>
+    <p class="p">Whether you're building brand awareness, launching a product, promoting an event, or establishing industry authority, Avionyz helps your message reach the people who influence decisions across aviation.</p>
+  </div>
+  <div class="tiles">
+    <div class="tile"><img src="assets/tile-airlines.jpg" alt=""><span>Airlines</span></div>
+    <div class="tile"><img src="assets/tile-airports.jpg" alt=""><span>Airports</span></div>
+    <div class="tile"><img src="assets/tile-startups.jpg" alt=""><span>Startup &amp;<br>Innovators</span></div>
+    <div class="tile"><img src="assets/tile-mros.jpg" alt=""><span>MROs</span></div>
+    <div class="tile"><img src="assets/tile-conferences.jpg" alt=""><span>Conferences<br>&amp; Events</span></div>
+    <div class="tile"><img src="assets/tile-training.jpg" alt=""><span>Training<br>Academics</span></div>
+    <div class="tile"><img src="assets/tile-cargo.jpg" alt=""><span>Cargo &amp;<br>Logistics</span></div>
+    <div class="tile"><img src="assets/tile-technology.jpg" alt=""><span>Technology</span></div>
+    <div class="tile"><img src="assets/tile-oem.jpg" alt=""><span>OEM</span></div>
+  </div>
+  <div class="reach">
+    <div class="big"><b>2 M+</b><span>Impression Across Socials</span></div>
+    <nav class="socials">
+      <a href="#"><svg><use href="#i-insta"/></svg>Instagram</a>
+      <a href="#"><svg><use href="#i-yt"/></svg>Youtube</a>
+      <a href="https://linkedin.com/company/avionyz"><svg><use href="#i-in"/></svg>LinkedIn</a>
+      <a href="https://www.avionyz.com"><svg><use href="#i-web"/></svg>Website</a>
+      <a href="#"><svg><use href="#i-mail"/></svg>Newsletter</a>
+    </nav>
+  </div>
+  <footer class="footer dark"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 3</span></footer>
+</section></div>
+
+<!-- ============ 4. GLOBAL MARKETS ============ -->
+<div class="slide-wrap"><section class="slide s-markets">
+  <div class="head">
+    <h2 class="h-blue">Build Your Presence Across Global Markets</h2>
+    <p class="p">From established aviation hubs to emerging markets, we help brands reach the people shaping the future of aviation. Whether your objective is awareness, credibility or growth, our audience spans the global aviation ecosystem.</p>
+  </div>
+  <div class="map">
+    <img class="bg" src="assets/world-map.jpg" alt="">
+    <div class="tint"></div>
+    <div class="regions">
+      <div class="region"><b>25%</b><span>North America</span></div>
+      <div class="region"><b>63%</b><span>Asia</span></div>
+      <div class="region"><b>6%</b><span>Europe</span></div>
+      <div class="region"><b>3%</b><span>Middle East</span></div>
+      <div class="region"><b>2%</b><span>South America</span></div>
+      <div class="region"><b>1%</b><span>Africa</span></div>
+    </div>
+  </div>
+  <footer class="footer light"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 4</span></footer>
+</section></div>
+
+<!-- ============ 5. POSITION YOUR BRAND ============ -->
+<div class="slide-wrap"><section class="slide s-split">
+  <div class="left">
+    <h2 class="h-white">Position Your Brand Alongside Industry Leaders</h2>
+    <p class="p">Our partnerships with leading aviation conferences and global media publications connect your brand with the right conversations, decision-makers, and opportunities across the aviation ecosystem.</p>
+    <p class="p">Your brand deserves more than impressions. Through trusted industry partnerships, we help you become part of the conversations that shape global aviation.</p>
+  </div>
+  <img class="creative" src="assets/partner-frankfurt.jpg" alt="Avionyz - Media Partner, Global Aviation Conference Frankfurt">
+  <footer class="footer light"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 5</span></footer>
+</section></div>
+
+<!-- ============ 6. PARTNER GALLERY ============ -->
+<div class="slide-wrap"><section class="slide s-gallery">
+  <img src="assets/partners-istanbul.jpg" alt="Aviation Law Conference Istanbul 2026 and Istanbul Aviation Forum - Avionyz media partner">
+</section></div>
+
+<!-- ============ 7. PARTNER GALLERY ============ -->
+<div class="slide-wrap"><section class="slide s-gallery">
+  <img src="assets/partners-bengaluru-dragale.jpg" alt="International Conference on Aviation Law Bengaluru and Dragale Aviation - Avionyz media partner">
+</section></div>
+
+<!-- ============ 8. INDUSTRY PRESENCE ============ -->
+<div class="slide-wrap"><section class="slide s-split">
+  <div class="left">
+    <h2 class="h-white">Industry Presence &amp;<br>Leadership</h2>
+    <p class="p" style="margin-top:84px">Avionyz is increasingly present at the industry's most important conversations, with its leadership engaging directly with aviation executives, companies, conferences and decision-makers across the global ecosystem.</p>
+    <p class="p">Our role extends beyond reporting, we participate in the conversations shaping the industry's future.</p>
+  </div>
+  <img class="creative" src="assets/moderator-frankfurt.jpg" alt="Naushin Khan, Founder &amp; CEO of Avionyz - Moderator at Global Aviation Conference Frankfurt">
+  <footer class="footer light"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 6</span></footer>
+</section></div>
+
+<!-- ============ 9. CAMPAIGNS ============ -->
+<div class="slide-wrap"><section class="slide s-campaigns">
+  <div class="left">
+    <h2 class="h-blue">Campaigns Tailored to<br>Your Objectives</h2>
+    <p class="p">Every business has unique priorities. From product launches to employer branding, we combine editorial expertise, media distribution, and strategic partnerships to create campaigns that deliver measurable impact</p>
+  </div>
+  <img class="mock" src="assets/devices-mockup.png" alt="Avionyz website on laptop and phone">
+  <div class="cards">
+    <div class="card"><h3>Increase Brand<br>Awareness</h3><ul>
+      <li>Homepage Display Advertising</li><li>Sponsored Articles</li><li>Social Media Promotion</li><li>Newsletter Sponsorship</li><li>YouTube Features</li></ul></div>
+    <div class="card"><h3>Launch Products &amp;<br>Services</h3><ul>
+      <li>Product Launch Campaigns</li><li>Company Announcements</li><li>Sponsored Editorial</li><li>Homepage Takeovers</li><li>Multi-channel Promotion</li></ul></div>
+    <div class="card"><h3>Build Industry<br>Credibility</h3><ul>
+      <li>Executive Interviews</li><li>Thought Leadership Articles</li><li>Branded Editorial Content</li><li>Industry Storytelling</li><li>Media Partnerships</li></ul></div>
+    <div class="card"><h3>Promote Events &amp;<br>Recruitment</h3><ul>
+      <li>Event Media Partnerships</li><li>Conference Coverage</li><li>Recruitment Campaigns</li><li>Employer Branding</li><li>Custom Promotional Campaigns</li></ul></div>
+  </div>
+  <footer class="footer dark"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 7</span></footer>
+</section></div>
+
+<!-- ============ 10. CUSTOMIZED SOLUTION ============ -->
+<div class="slide-wrap"><section class="slide s-custom">
+  <div class="head">
+    <h2 class="h-blue">Customized Solution</h2>
+    <p class="sub">Campaigns Built Around Your Business</p>
+    <p class="p">Every business has different priorities, audiences, timelines, and budgets. Rather than offering fixed advertising packages, we create customized campaigns that combine the right channels, content, and partnerships to achieve your business objectives.</p>
+  </div>
+  <div class="band">
+    <img class="bg" src="assets/plane-topview.jpg" alt="">
+    <div class="tint"></div>
+    <div class="pillars">
+      <div class="pillar"><h3>Customized</h3><p>Built around your goals, audience, and budget.</p></div>
+      <div class="pillar"><h3>Integrated</h3><p>Multiple channels working together for maximum impact.</p></div>
+      <div class="pillar"><h3>Measurable</h3><p>Transparent reporting and continuous optimization.</p></div>
+    </div>
+  </div>
+  <footer class="footer light"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 8</span></footer>
+</section></div>
+
+<!-- ============ 11. BLUEPRINT ============ -->
+<div class="slide-wrap"><section class="slide s-blue">
+  <div class="head">
+    <h2 class="h-blue">Our Campaign Blueprint</h2>
+    <p class="p">We bring together the right mix of editorial, advertising, and partnerships to create integrated campaigns that connect with your audience and drive measurable business impact.</p>
+  </div>
+  <div class="band">
+    <div class="step"><h3>Objective</h3><p>We start with your goals and what success looks like</p></div>
+    <div class="step"><h3>Editorial</h3><p>Credible content that informs, educates, and builds trust.</p></div>
+    <div class="step"><h3>Advertising</h3><p>Targeted promotions that amplify your message.</p></div>
+    <div class="step"><h3>Partnership</h3><p>Extend your reach through strategic partnerships and cross-promotion.</p></div>
+    <div class="step"><h3>Result</h3><p>We measure what matters and optimize for better outcomes.</p></div>
+  </div>
+  <footer class="footer dark" style="bottom:12px"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 9</span></footer>
+</section></div>
+
+<!-- ============ 12. WHY CHOOSE US ============ -->
+<div class="slide-wrap"><section class="slide s-why">
+  <div class="leftpane">
+    <img class="bg" src="assets/plane-front.jpg" alt="">
+    <div class="tint"></div>
+    <div class="content">
+      <h2 class="h-white">Why Choose<br>Us ?</h2>
+      <p class="p">At Avionyz, we combine aviation expertise, credible journalism, and strategic distribution to build campaigns that do more than generate impressions—they build visibility, credibility, and measurable business impact.</p>
+    </div>
+  </div>
+  <div class="reasons">
+    <div class="reason"><div class="n">1</div><div><h3>Focused Aviation Expertise</h3><p>Aviation is our only focus. Our understanding of the industry, audience, and trends helps us create campaigns that truly connect.</p></div></div>
+    <div class="reason"><div class="n">2</div><div><h3>Trusted Industry Presence</h3><p>Independent journalism and official partnerships with leading organizations build the credibility your brand can rely on.</p></div></div>
+    <div class="reason"><div class="n">3</div><div><h3>Campaigns Built Around Your Objectives</h3><p>No one-size-fits-all packages. Every campaign is tailored to your goals, audience, timeline, and budget for maximum impact.</p></div></div>
+    <div class="reason"><div class="n">4</div><div><h3>Long-Term Partnership Mindset</h3><p>We focus on long-term value—building relationships, driving growth, and creating lasting brand visibility.</p></div></div>
+  </div>
+  <footer class="footer"><span style="color:#fff">Avionyz | Media kit 2026</span><span style="color:#222">www.avionyz.com | Page 10</span></footer>
+</section></div>
+
+<!-- ============ 13. CONTACT ============ -->
+<div class="slide-wrap"><section class="slide s-contact">
+  <img class="bg" src="assets/plane-angle.jpg" alt="">
+  <div class="tint"></div>
+  <h2 style="z-index:2">Contact Us</h2>
+  <div class="col-l" style="z-index:2">
+    <h3>Let's Build Your Next Aviation<br>Campaign</h3>
+    <p>Whether you're launching a product, promoting an event, recruiting talent, or building brand awareness, we'd love to discuss how Avionyz can support your business objectives.</p>
+  </div>
+  <div class="col-r" style="z-index:2">
+    <h3>Get In Touch</h3>
+    <ul class="contact-list">
+      <li><span class="ic"><svg style="color:#0A2649"><use href="#i-mail"/></svg></span><a href="mailto:contact@avionyz.com">contact@avionyz.com</a></li>
+      <li><span class="ic"><svg style="color:#0A2649"><use href="#i-in"/></svg></span><a href="https://linkedin.com/company/avionyz">linkedin.com/company/avionyz</a></li>
+      <li><span class="ic"><svg style="color:#0A2649"><use href="#i-web"/></svg></span><a href="https://www.avionyz.com">www.avionyz.com</a></li>
+      <li><span class="ic"><svg style="color:#0A2649"><use href="#i-pin"/></svg></span>Noida, Uttar Pradesh, India</li>
+    </ul>
+  </div>
+  <p class="cta" style="z-index:2">Ready to Start the Conversation?</p>
+  <footer class="footer light"><span>Avionyz | Media kit 2026</span><span>www.avionyz.com | Page 11</span></footer>
+</section></div>
+
+</main>
+
+<script>
+  // Scale each 1920x1080 slide to fit the browser width on screen.
+  function fit(){
+    const s = Math.min(1, (window.innerWidth - 48) / 1920);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  fit(); addEventListener('resize', fit);
+  // Before printing, reset to full size so each page is exactly one slide.
+  addEventListener('beforeprint', () => document.documentElement.style.setProperty('--s', 1));
+  addEventListener('afterprint', fit);
+</script>
+</body>
+</html>
